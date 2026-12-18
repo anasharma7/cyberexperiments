@@ -30,3 +30,24 @@ readable. They are not secure.
 ```bash
 python3 lwe_demo.py
 ```
+
+## Quantum attack: Shor's algorithm, simulated
+`shor_demo.py` shows why RSA (and `rsa_demo.py`) needs replacing. It simulates
+Shor's factoring algorithm exactly on small numbers, using only the Python
+standard library.
+
+It shows:
+- How factoring reduces to finding the order `r` of a random `a` mod `n`
+- The quantum Fourier transform's output as a text histogram: sharp peaks at
+  multiples of `Q/r`
+- Continued fractions recovering `r` from a single measurement, then
+  `gcd(a^(r/2) ± 1, n)` giving the factors of 15, 21, 35 and 77
+- A toy RSA key (n = 391) being factored, its private key rebuilt and a
+  ciphertext decrypted
+
+The simulation writes out the whole quantum register (about n² values), which
+is why it only works for tiny n. A quantum computer avoids exactly that cost.
+
+```bash
+python3 shor_demo.py
+```
