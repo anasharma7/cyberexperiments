@@ -51,3 +51,22 @@ is why it only works for tiny n. A quantum computer avoids exactly that cost.
 ```bash
 python3 shor_demo.py
 ```
+
+## Hash-based signatures
+`hash_signature_demo.py` covers the other half of the problem: signatures. It
+signs messages using nothing but SHA-256, the idea underneath SLH-DSA
+(SPHINCS+, NIST FIPS 205), using only the Python standard library.
+
+It shows:
+- Hash chains, and a Winternitz one-time signature built from 67 of them
+- Why the checksum is there: without it, anyone could bump a digit upwards
+- A real forgery: after a one-time key signs 8 messages, the attacker can sign
+  a message of their own
+- A Merkle tree that puts 16 one-time keys behind one 32-byte public key
+
+It leaves out the per-hash keys and bitmasks real schemes use, and it has to
+remember which keys it has spent. It is not secure for real use.
+
+```bash
+python3 hash_signature_demo.py
+```
