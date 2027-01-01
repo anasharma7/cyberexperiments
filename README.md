@@ -70,3 +70,24 @@ remember which keys it has spent. It is not secure for real use.
 ```bash
 python3 hash_signature_demo.py
 ```
+
+## Key exchange: Diffie-Hellman and the hybrid fix
+`dh_demo.py` covers how two strangers agree on a secret in public, why a
+quantum computer breaks that, and how it is being repaired. It uses only the
+Python standard library, plus the toy scheme in `lwe_demo.py`.
+
+It shows:
+- The exchange in a group small enough to follow by hand
+- Baby-step giant-step recovering the secret exponent, timed as the group grows
+- The same exchange in the 2048-bit group from RFC 3526, rebuilt from the
+  digits of pi and checked to be a safe prime
+- A man in the middle, who breaks no maths at all: key exchange needs signatures
+- A hybrid exchange that mixes a Diffie-Hellman secret with an LWE one, the
+  pattern TLS 1.3 now uses with X25519 and ML-KEM-768, so recorded traffic stays
+  closed unless both halves fall
+
+The toy group and the LWE parameters are tiny on purpose. They are not secure.
+
+```bash
+python3 dh_demo.py
+```
